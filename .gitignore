@@ -1,0 +1,26 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python / Backend
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.venv/
+
+# Node.js / Frontend
+node_modules/
+.next/
+out/
+build/
+dist/
+
+# OS/Editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.log

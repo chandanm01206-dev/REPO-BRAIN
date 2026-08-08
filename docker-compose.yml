@@ -1,0 +1,78 @@
+version: "3.8"
+
+services:
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://postgres:postgres@postgres:5432/repobrain
+      - REDIS_URL=redis://redis:6379/0
+      - NEO4J_URI=bolt://neo4j:7687
+      - NEO4J_USER=neo4j
+      - NEO4J_PASSWORD=password
+      - LITELLM_MODEL=deepseek-ai/deepseek-v4-pro
+      - NVIDIA_API_KEY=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
+      - NVIDIA_BASE_URL=https://integrate.api.nvidia.com/v1
+    depends_on:
+      - postgres
+      - redis
+      - neo4j
+
+  worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    command: celery -A app.tasks.pipeline.celery_app worker --loglevel=info
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://postgres:postgres@postgres:5432/repobrain
+      - REDIS_URL=redis://redis:6379/0
+      - NEO4J_URI=bolt://neo4j:7687
+      - LITELLM_MODEL=deepseek-ai/deepseek-v4-pro
+      - NVIDIA_API_KEY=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
+      - NVIDIA_BASE_URL=https://integrate.api.nvidia.com/v1
+    depends_on:
+      - redis
+      - postgres
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: repobrain
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  neo4j:
+    image: neo4j:5-community
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      NEO4J_AUTH: neo4j/password
+    volumes:
+      - neo4j_data:/data
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  minio:
+    image: minio/minio:latest
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+
+volumes:
+  postgres_data:
+  neo4j_data:
