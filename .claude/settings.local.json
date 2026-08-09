@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx shadcn@latest init --yes --base-color zinc)",
+      "Bash(npx shadcn@latest *)",
+      "Bash(C:\\\\Users\\\\chand\\\\AppData\\\\Roaming\\\\npm\\\\npx.cmd shadcn@2.6.0 init --yes --base-color zinc)",
+      "Bash(npx *)"
+    ]
+  }
+}
