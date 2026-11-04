@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "gbrain": {
+      "command": "bun",
+      "args": ["run", "./brain/src/cli.ts", "serve", "--surface", "full"],
+      "env": {}
+    }
+  }
+}

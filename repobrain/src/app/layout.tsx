@@ -19,7 +19,11 @@ export const metadata: Metadata = {
     "AI-powered repository understanding and architecture-reasoning platform. Connect a GitHub repo, parse it into a knowledge graph, and ask architecture questions.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html
       lang="en"

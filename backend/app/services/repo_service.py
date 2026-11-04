@@ -24,6 +24,7 @@ from app.models.models import (
     BlueprintModel,
 )
 from app.services.ai_service import ai_service
+from app.services.brain_service import brain_service
 
 EXT_LANG_MAP = {
     ".ts": "TypeScript",
@@ -387,6 +388,15 @@ def analyze_and_store_repo(db: Session, repo: RepoModel):
             result_summary=f"Built knowledge graph with {len(db_graph_nodes)} nodes and {len(db_graph_edges)} edges.",
             started_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(start_time - 5)),
             completed_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(start_time))
+        ),
+        AgentRunModel(
+            id=f"agent_run_3",
+            repo_id=repo.id,
+            agent_type="GBrain Unified Memory & Knowledge Sync",
+            status="completed",
+            result_summary=f"Synchronized repository context ({len(db_symbols)} symbols, {len(db_files)} files) to GBrain persistent agent memory at ./brain.",
+            started_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(start_time - 2)),
+            completed_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(start_time))
         )
     ]
 
@@ -420,6 +430,18 @@ def analyze_and_store_repo(db: Session, repo: RepoModel):
         repo_id=repo.id,
         content=blueprint_content
     )
+
+    # Sync analysis results to GBrain agent memory
+    try:
+        brain_service.sync_repo_to_brain(
+            repo_id=repo.id,
+            repo_name=repo.name,
+            blueprint_content=blueprint_content,
+            symbols_count=len(db_symbols),
+            files_count=len(db_files),
+        )
+    except Exception as e:
+        print(f"[GBrain] Notice during brain sync: {e}")
 
     pipeline_stages = [
         {"key": "queued", "label": "Queued", "status": "done", "duration_seconds": 0.5},

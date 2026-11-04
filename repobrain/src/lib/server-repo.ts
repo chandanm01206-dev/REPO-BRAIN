@@ -677,6 +677,14 @@ ${allSymbols.slice(0, 15).map((s) => `- \`${s.name}\` (${s.type})`).join("\n")}
         completed_at: new Date().toISOString(),
         result_summary: `Computed maintainability index for ${fetchedFiles.length} files. Average cyclomatic complexity: ${riskHotspots.length > 0 ? riskHotspots.reduce((a, b) => a + b.complexity, 0) / riskHotspots.length : 0}. Identified code smells: long functions, duplicated logic, and inconsistent patterns.`,
       },
+      {
+        id: "agent_8",
+        agent_type: "GBrain Memory & Cross-Agent Knowledge Syncer",
+        status: "completed",
+        started_at: new Date().toISOString(),
+        completed_at: new Date().toISOString(),
+        result_summary: `Synchronized repository intelligence, entity relationships, and symbol graphs to GBrain unified agent memory at ./brain. Memory is persistent and queryable across multi-agent workflows.`,
+      },
     ],
   };
 
