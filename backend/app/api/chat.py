@@ -8,6 +8,7 @@ from app.core.database import get_db
 from app.models.models import FileModel, SymbolModel, ChatMessageModel, RepoModel
 from app.schemas.chat import ChatRequest, ChatMessage, Citation, GraphRef
 from app.services.ai_service import ai_service
+from app.services.brain_service import brain_service
 
 router = APIRouter(prefix="/repos", tags=["chat"])
 
@@ -20,6 +21,18 @@ async def chat_repo(id: str, req: ChatRequest, db: Session = Depends(get_db)):
     matching_files = db.query(FileModel).filter(FileModel.repo_id == id).limit(5).all()
     context_str = f"Repository Name: {repo_name}\n"
     citations = []
+
+    # GBrain unified memory retrieval
+    try:
+        brain_memories = brain_service.search_brain(req.message)
+        if brain_memories:
+            context_str += "=== GBrain Unified Agent Memory ===\n"
+            for mem in brain_memories[:3]:
+                if mem.get("summary"):
+                    context_str += f"- {mem['summary']}\n"
+            context_str += "\n"
+    except Exception as e:
+        pass
 
     for f in matching_files:
         if f.content:
